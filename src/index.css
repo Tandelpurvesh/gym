@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-obsidian: #07080a;
+  --color-obsidian-soft: #0e1014;
+  --color-obsidian-surface: #14171c;
+  --color-ember: #ff6a1a;
+  --color-ember-bright: #ff823a;
+  --color-aqua: #4ce0d2;
+  --color-aqua-deep: #1e8f8a;
+}
+
+@layer base {
+  html {
+    background-color: #07080a;
+    color: #f4f5f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Signature perspective grid floor from the reference aesthetic */
+.perspective-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 35%, transparent 100%);
+}
+
+/* Signature warm ember glass underglow on icon tiles */
+.ember-tile-glow {
+  background:
+    radial-gradient(85% 70% at 50% 100%, rgba(255, 106, 26, 0.78) 0%, rgba(210, 74, 15, 0.34) 48%, rgba(16, 18, 22, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -18px 28px -12px rgba(255, 106, 26, 0.45),
+    0 12px 32px -12px rgba(0, 0, 0, 0.85);
+}
+
+.ember-tile-glow-active {
+  background:
+    radial-gradient(95% 80% at 50% 100%, rgba(255, 118, 36, 0.95) 0%, rgba(235, 86, 18, 0.48) 52%, rgba(20, 22, 27, 0.94) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -22px 34px -10px rgba(255, 110, 28, 0.72),
+    0 0 32px -8px rgba(255, 106, 26, 0.45);
+}
+
+/* Aqua frosted glass showcase card from the Mobility/Training Journey section */
+.aqua-journey-card {
+  background: linear-gradient(
+    180deg,
+    rgba(195, 240, 234, 0.78) 0%,
+    rgba(72, 168, 158, 0.48) 32%,
+    rgba(21, 56, 58, 0.72) 72%,
+    rgba(12, 18, 22, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 32px 72px -24px rgba(0, 0, 0, 0.9),
+    0 0 60px -24px rgba(76, 224, 210, 0.24);
+}
+
+/* Floating ember-to-aqua frosted pill metric card in hero */
+.hero-metric-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 134, 62, 0.78) 0%,
+    rgba(232, 169, 132, 0.42) 48%,
+    rgba(76, 224, 210, 0.74) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.48),
+    0 16px 36px -10px rgba(0, 0, 0, 0.65);
+}
+
+/* Sleek metallic silver display fade for hero centerpiece */
+.silver-display-text {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(222, 228, 235, 0.78) 54%,
+    rgba(120, 128, 138, 0.14) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
